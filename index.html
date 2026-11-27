@@ -5,125 +5,161 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Proyeksi TMA Danau Poso</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: ruang kontrol O&M — tenang, presisi, angka dulu
-   IDEA: papan duga (peilschaal) danau: TMA dibaca terhadap garis MWL & FWL
-   PICTURE: grafik kipas TMA 2026–2027 dengan garis batas operasi
-   COLOUR and TYPE: biru danau dalam + putih, oranye untuk skenario El Niño; Geist
-   LAYOUT: pita biru berisi temuan & angka kunci, grafik utama, lalu harian, RAE bulanan, tahunan, catatan */
+/* VOICE: laporan teknis O&M — kesimpulan dulu, angka dan grafik besar, tabel rapi siap cetak
+   IDEA: laporan hidrologi bulanan yang selalu ter-update, seperti lembar laporan RAE
+   PICTURE: grafik TMA lebar dengan garis MWL/FWL dan rentang kering–basah
+   COLOUR and TYPE: putih, tinta hitam, ultramarine untuk proyeksi, merah hanya untuk batas MWL; Spectral + Inter
+   LAYOUT: satu kolom baca, grafik lebar, catatan di samping (layar lebar) atau di bawah (HP) */
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#10161f);--ink:light-dark(#14181f,#e8edf3);--mute:light-dark(#5b6573,#9aa6b4);
---line:light-dark(#e3e7ec,#26303c);--band:light-dark(#0e3d7e,#0a2342);--bandInk:#f2f6fb;--bandMute:#a9c3e6;
---s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--fan:light-dark(#b6d5f8,#1e3d63);
---mwl:light-dark(#c62828,#eb6263);--fwl:light-dark(#00731a,#0aac23);--obs:light-dark(#14181f,#e8edf3);--card:light-dark(#f4f6f9,#17202b)}
+--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#eceaf2);--mute:light-dark(#5f6470,#a3a7b6);--line:light-dark(#e4e6ea,#262838);
+--acc:light-dark(#1d2bd8,#7f8bff);--fan:light-dark(#dde1fb,#23285a);--alt:light-dark(#8a8f9c,#8f94a6);--mwl:light-dark(#c62828,#ff6b6b);
+--card:light-dark(#f5f6f8,#151726)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
-.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-header.band{background:var(--band);color:var(--bandInk)}
-h1{font-size:clamp(26px,4vw,44px);line-height:1.08;margin:6px 0 10px;font-weight:600;text-wrap:balance;max-width:30ch}
-h2{font-size:24px;line-height:1.2;margin:0 0 6px;font-weight:600}
-.sub{color:var(--bandMute);margin:0;font-size:15px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:12px;margin-top:22px}
-.kpi{border-top:1px solid #ffffff33;padding-top:10px}
-.kpi b{display:block;font-size:clamp(22px,3.4vw,36px);font-weight:500;line-height:1.1;white-space:nowrap}
-.kpi span{color:var(--bandMute);font-size:14px}
-.lead{color:var(--mute);margin:0 0 14px;max-width:70ch}
-.ctrl{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
-.ctrl button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-.ctrl button[aria-pressed=true]{background:var(--s1);border-color:var(--s1);color:#fff}
-.ctrl button:focus-visible{outline:2px solid var(--s2);outline-offset:2px}
-.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin:6px 0}
-.legend i{display:inline-block;width:22px;height:0;border-top:2px solid;vertical-align:middle;margin-right:6px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(4vw,16px)}
+header{padding:clamp(28px,5vw,56px) 0 8px}
+.kicker{font-size:14px;color:var(--mute);margin:0}
+.live{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--alt);margin-right:6px;vertical-align:1px}
+.live.on{background:#1f9d55}
+h1{font:600 clamp(28px,4.2vw,44px)/1.1 Spectral,Georgia,serif;margin:10px 0 12px;text-wrap:balance;max-width:28ch}
+.lead{font-size:17px;max-width:68ch;margin:0;color:var(--ink)}
+h2{font:600 26px/1.2 Spectral,Georgia,serif;margin:0 0 4px}
+h3{font:600 17px/1.3 Inter,sans-serif;margin:18px 0 6px}
+section{padding:clamp(28px,4vw,48px) 0;border-top:1px solid var(--line)}
+.sub{color:var(--mute);margin:0 0 16px;max-width:70ch;font-size:15px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink);border-bottom:1px solid var(--line);margin:26px 0 0}
+.kpi{padding:14px 16px 14px 0}.kpi+.kpi{padding-left:16px;border-left:1px solid var(--line)}
+.kpi span{display:block;font-size:13px;color:var(--mute)}
+.kpi b{display:block;font:500 clamp(26px,3.6vw,38px)/1.15 Spectral,Georgia,serif;white-space:nowrap;margin:2px 0}
+.kpi small{font-size:13px;color:var(--mute)}
+@media(max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi:nth-child(3){border-left:0;padding-left:0}.kpi:nth-child(n+3){border-top:1px solid var(--line)}}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;padding:4px;gap:4px;margin:4px 0 10px}
+.seg button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border:0;border-radius:7px;background:transparent;color:var(--ink);cursor:pointer;text-align:left}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.scen{font-size:14px;color:var(--mute);margin:0 0 8px;max-width:75ch}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin:6px 0 2px}
+.legend i{display:inline-block;width:22px;border-top:2px solid;vertical-align:middle;margin-right:6px}
 .legend i.f{height:10px;border:0;background:var(--fan)}
-.fig{position:relative;min-height:360px}.fig.sm{min-height:260px}
+.fig{position:relative;min-height:380px}.fig.sm{min-height:250px}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
-svg text{font:12px Geist,system-ui,sans-serif;fill:var(--mute)}
-.tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.45;box-shadow:0 4px 14px #0002;display:none;z-index:2;white-space:nowrap}
-.tip b{font-weight:600}
-.grid2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
-@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+svg text{font:12px Inter,sans-serif;fill:var(--mute)}
+svg text.lb{font-weight:600}
+.tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.45;box-shadow:0 6px 18px #0002;display:none;z-index:2;white-space:nowrap}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15px}
-th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+caption{text-align:left;font-size:13px;color:var(--mute);padding-bottom:6px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
 th:first-child,td:first-child{text-align:left}
-th{font-weight:500;color:var(--mute);font-size:13px}
-tr.tot td{font-weight:600;border-top:2px solid var(--ink)}
-td.low{color:var(--mwl)}
-.bars{display:grid;gap:10px}
-.bar{display:grid;grid-template-columns:9.5em minmax(0,1fr) 5.5em;align-items:center;gap:10px;font-size:15px}
-.bar .t{height:22px;background:var(--card);border-radius:4px;position:relative}
-.bar .t div{height:100%;border-radius:0 4px 4px 0;background:var(--s1)}
-.bar .t div.en{background:var(--s2)}.bar .t div.pl{background:var(--mute)}
-.bar .t .tg{position:absolute;top:-4px;bottom:-4px;border-left:2px dashed var(--ink)}
+thead th{font-weight:500;color:var(--mute);font-size:13px;border-bottom:1px solid var(--ink);vertical-align:bottom;white-space:normal}
+tbody tr:hover{background:var(--card)}
+tr.tot td{font-weight:600;border-top:2px solid var(--ink);border-bottom:0}
+td.low{color:var(--mwl)}td.hl,th.hl{background:light-dark(#eef0fd,#1a1d40)}
+.cmp td:first-child{white-space:normal}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px)}
+@media(max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.bars{display:grid;gap:12px;margin-top:8px}
+.bar{display:grid;grid-template-columns:10.5em minmax(0,1fr) 5.6em;align-items:center;gap:10px;font-size:15px}
+.bar .t{height:20px;background:var(--card);position:relative}
+.bar .t div{height:100%;background:var(--acc)}.bar .t div.pl{background:var(--alt)}
+.bar .t .tg{position:absolute;top:-5px;bottom:-5px;border-left:2px dashed var(--ink)}
 .bar b{font-weight:500;text-align:right;white-space:nowrap}
-.note{background:var(--card);border-radius:10px;padding:16px 18px;font-size:15px}
+ol.steps{padding-left:22px;margin:8px 0 0}ol.steps li{margin:0 0 10px;max-width:72ch}
+dl.defs{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 18px;margin:12px 0 0}
+dl.defs dt{font-weight:600}dl.defs dd{margin:0;color:var(--ink)}
+@media(max-width:600px){dl.defs{grid-template-columns:minmax(0,1fr)}dl.defs dd{margin-bottom:8px}}
+.note{background:var(--card);padding:14px 18px;font-size:15px}
 .note ul{margin:6px 0 0;padding-left:20px}
+.qc{margin-top:16px;border-left:3px solid var(--mwl);padding:8px 14px;background:var(--card);font-size:14px}
 .scroll{overflow-x:auto}
-small,.small{font-size:13px;color:var(--mute)}
-.status{margin:14px 0 0;font-size:13px;color:var(--bandMute)}.status b{color:var(--bandInk);font-weight:500}
-.qc{margin-top:14px;border-left:3px solid var(--mwl);padding:8px 12px;background:var(--card);font-size:14px}
-footer{color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
-@media(max-width:600px){table{font-size:13px}th,td{padding:7px 6px}.bar{grid-template-columns:7.5em minmax(0,1fr) 4.6em}}
-@media(prefers-reduced-motion:no-preference){.fig>svg path.grow{transition:opacity .4s}}
+.small{font-size:13px;color:var(--mute)}
+footer{color:var(--mute);font-size:13px;border-top:1px solid var(--line);padding:24px 0 40px}
+@media(max-width:600px){table{font-size:13px}th,td{padding:7px 6px}.bar{grid-template-columns:8em minmax(0,1fr) 4.8em}}
+@media print{.seg,.tip{display:none}section{break-inside:avoid}body{font-size:12px}}
 </style>
 </head>
 <body>
-<header class="band"><div class="wrap">
-<p class="sub" id="upd">PLTA Poso · Proyeksi inflow, TMA & energi · memuat data…</p>
+<div class="wrap">
+<header>
+<p class="kicker" id="kick"><span class="live" id="dot"></span>PLTA Poso · Laporan proyeksi inflow &amp; TMA Danau Poso · memuat data…</p>
 <h1 id="ttl">Proyeksi TMA Danau Poso</h1>
-<p class="sub" id="sub2"></p>
-<div class="kpis" id="kpis"></div><p class="status" id="status"></p></div></header>
+<p class="lead" id="lead"></p>
+<div class="kpis" id="kpis"></div>
+<p class="small" id="status" style="margin-top:10px"></p>
+</header>
 
-<section class="band"><div class="wrap">
-<h2 id="mainTtl">Proyeksi TMA Danau Poso</h2>
-<p class="lead">Model GR4J + neraca air danau, 9 skenario hujan 2016–2024. Outflow mengikuti pilihan di bawah.</p>
-<div class="ctrl" role="group" aria-label="Skenario outflow">
-<button id="bA" aria-pressed="true">Profil ECE adaptif</button>
-<button id="bP" aria-pressed="false">Rencana RAE penuh</button>
+<section>
+<h2 id="mainTtl">Proyeksi TMA</h2>
+<p class="sub">Garis hitam = TMA aktual. Setelah garis "hari ini", model menghitung 9 kemungkinan TMA dari 9 pola hujan historis. Pilih aturan outflow:</p>
+<div class="seg" role="group" aria-label="Skenario outflow">
+<button id="bB" aria-pressed="true">B · Outflow pemulihan TMA</button>
+<button id="bA" aria-pressed="false">A · Outflow ikut RAE</button>
 </div>
-<div class="legend"><span><i style="border-color:var(--obs)"></i>TMA aktual</span><span><i class="f"></i>P10–P90</span><span><i style="border-color:var(--s1)"></i>P50</span><span><i style="border-color:var(--s2);border-top-style:dashed"></i>Analog El Niño 2023/24</span></div>
+<p class="scen" id="scenTxt"></p>
+<div class="legend"><span><i style="border-color:var(--ink)"></i>TMA aktual</span><span><i style="border-color:var(--acc)"></i>Normal (P50)</span><span><i class="f"></i>Rentang kering–basah (P10–P90)</span><span><i style="border-color:var(--alt);border-top-style:dashed"></i>Tahun kering (analog El Niño)</span></div>
 <div class="fig" id="fMain"><svg id="sMain" role="img" aria-label="Grafik proyeksi TMA"></svg><div class="tip" id="tMain"></div></div>
-<p class="small" id="mainNote"></p>
-</div></section>
+<h3>Perbandingan kedua aturan outflow</h3>
+<div class="scroll"><table class="cmp" id="tCmp"></table></div>
+</section>
 
-<section class="band" style="padding-top:0"><div class="wrap grid2">
-<div>
-<h2 id="dayTtl">Harian: inflow vs outflow</h2>
-<p class="lead">Inflow dihitung balik dari TMA. 1 cm TMA ≈ 41 m³/s sehari, jadi baca rata-rata mingguan, bukan angka harian.</p>
-<div class="legend"><span><i style="border-color:var(--s1)"></i>Inflow</span><span><i style="border-color:var(--s2)"></i>Outflow</span></div>
-<div class="fig sm" id="fDay"><svg id="sDay" role="img" aria-label="Grafik inflow dan outflow harian"></svg><div class="tip" id="tDay"></div></div>
-<p class="small">Prakiraan hujan 10 hari belum tersambung; proyeksi harian memakai skenario historis.</p>
-</div>
-<div>
-<h2 id="yTtl">ECE tahun depan per skenario</h2>
-<p class="lead">Garis putus = target 1.669 GWh/tahun (123,6 m³/s; 1 m³/s ≈ 1,54 MW).</p>
-<div class="bars" id="yBars"></div>
-</div>
-</div></section>
-
-<section class="band" style="padding-top:0"><div class="wrap">
-<h2>Profil ECE bulanan untuk RAE (GWh)</h2>
-<p class="lead">Aturan adaptif: outflow = inflow desain + (tampungan aktual − kurva pandu) / waktu, 46,8–299,6 m³/s. Kurva pandu ditahan 509,19 s.d. Feb, naik ke MWL akhir Mei 2027. Jam puncak = (Q − 46,8) × 24 / 252,8; pola normal 6 jam.</p>
+<section>
+<h2 id="monTtl">Rekomendasi ECE bulanan (outflow B)</h2>
+<p class="sub">Angka ini bisa langsung dibandingkan dengan rencana RAE. "Normal" = hujan tengah (P50); "kering" = jika hujan seperti El Niño 2023/24. Jam puncak = lama operasi puncak 299,6 m³/s per hari di atas debit dasar 46,8 m³/s (pola normal 6 jam).</p>
 <div class="scroll"><table id="tMon"></table></div>
 <p class="small" id="monNote"></p>
 <div id="qcBox"></div>
-</div></section>
+</section>
 
-<section class="band" style="padding-top:0"><div class="wrap grid2">
-<div class="note"><b>Skill model (validasi 2024–Okt 2026)</b>
-<ul><li>Inflow: NSE harian 0,59 · mingguan 0,77 · bulanan 0,81</li>
-<li>TMA: RMSE 10 hari 0,10 m · 30 hari 0,21 m · 90 hari 0,51 m</li>
-<li>Selisih outflow bulanan 10 m³/s terhadap RAE ≈ 7 cm TMA per bulan</li><li>Kemarau Okt 2026: inflow aktual 9,6 m³/s, model 10,5 m³/s</li></ul></div>
+<section>
+<div class="grid2">
+<div>
+<h2 id="dayTtl">Kondisi 50 hari terakhir</h2>
+<p class="sub">Inflow dihitung balik dari perubahan TMA. 1 cm TMA ≈ 41 m³/s dalam sehari, jadi lihat polanya, bukan angka harian.</p>
+<div class="legend"><span><i style="border-color:var(--acc)"></i>Inflow</span><span><i style="border-color:var(--ink)"></i>Outflow</span></div>
+<div class="fig sm" id="fDay"><svg id="sDay" role="img" aria-label="Grafik inflow dan outflow harian"></svg><div class="tip" id="tDay"></div></div>
+</div>
+<div>
+<h2 id="yTtl">ECE tahun depan</h2>
+<p class="sub">Outflow B untuk tiap skenario hujan, dibanding rencana RAE. Garis putus = target 1.669 GWh/tahun.</p>
+<div class="bars" id="yBars"></div>
+</div>
+</div>
+</section>
+
+<section>
+<h2>Cara menghitung</h2>
+<ol class="steps">
+<li><b>Hujan DAS.</b> Rata-rata berbobot 6 stasiun (sheet Hujan Harian Rn), dikali 1,05 agar setara data hujan 2016–2025 yang dipakai kalibrasi.</li>
+<li><b>Hujan → inflow (model GR4J).</b> Model menyimpan air di "tanah" lalu melepasnya pelan-pelan ke danau. Dikalibrasi ke inflow 2020–2023, diuji 2024–Okt 2026.</li>
+<li><b>Hujan ke depan.</b> Dari kondisi model hari ini, model dilanjutkan dengan hujan tahun 2016–2024 mulai tanggal yang sama. Hasilnya 9 kemungkinan inflow, diurutkan jadi kering (P10), normal (P50), basah (P90).</li>
+<li><b>Neraca air danau.</b> TMA besok = TMA hari ini + (inflow − outflow) × 86.400 ÷ luas danau dari kurva tampungan. Dimulai dari TMA aktual terakhir.</li>
+<li><b>Energi.</b> ECE (GWh) = outflow (m³/s) × jumlah hari ÷ 27,04, faktor yang sama dengan RAE (1 m³/s ≈ 1,54 MW).</li>
+</ol>
+<dl class="defs">
+<dt>A · Outflow ikut RAE</dt><dd>Outflow = angka rencana RAE per bulan apa adanya. Menjawab: kalau RAE dijalankan, TMA ke mana?</dd>
+<dt>B · Outflow pemulihan TMA</dt><dd>Outflow dihitung ulang tiap bulan: inflow perkiraan + (tampungan sekarang − tampungan target) ÷ waktu, dibatasi 46,8–299,6 m³/s. Target: TMA ditahan s.d. Februari, naik ke MWL akhir Mei, lalu dijaga ≥ MWL. Inflow perkiraan memakai yang lebih kecil antara tahun kering dan normal.</dd>
+<dt>Kering / Normal / Basah</dt><dd>P10 / P50 / P90 dari 9 skenario hujan: 10%, 50%, 90% skenario berada di bawah angka itu.</dd>
+</dl>
+</section>
+
+<section>
+<div class="grid2">
+<div class="note"><b>Keandalan model</b>
+<ul><li>Inflow (validasi 2024–Okt 2026): NSE harian 0,59 · mingguan 0,77 · bulanan 0,81</li>
+<li>TMA: error (RMSE) 10 hari 0,10 m · 30 hari 0,21 m · 90 hari 0,51 m</li>
+<li>Kemarau Okt 2026: inflow aktual 9,6 m³/s, model 10,5 m³/s</li>
+<li>Selisih outflow bulanan 10 m³/s ≈ 7 cm TMA per bulan</li></ul></div>
 <div class="note"><b>Batasan</b>
-<ul><li>Inflow sebelum 2020 dibuang (tidak homogen); hujan stasiun dikali 1,15 di model.</li>
-<li>Analog El Niño hanya 1 tahun (2023/24, lebih lemah dari 2026/27).</li>
-<li>Jul–Des 2027: peluang TMA < MWL 33–44% di tahun kering; kurva pandu perlu cadangan.</li>
-</ul></div>
-</div></section>
-
-<footer class="band"><div class="wrap">Sumber: data hidrologi PLTA Poso (TMA, inflow, outflow), hujan harian BWS & PE DAS Poso, kurva tampungan Danau Poso (gabungan danau + dam), rencana RAE 2026–2030. Prakiraan ENSO: IRI, Okt 2026.</div></footer>
+<ul><li>Inflow sebelum 2020 tidak dipakai (tidak homogen).</li>
+<li>Tahun kering hanya 1 analog (El Niño 2023/24, lebih lemah dari 2026/27).</li>
+<li>Prakiraan hujan 10 hari belum tersambung; PET masih asumsi suhu 25 °C.</li>
+<li>Jul–Des tahun depan: di tahun kering TMA masih bisa turun di bawah MWL.</li></ul></div>
+</div>
+</section>
+</div>
+<footer><div class="wrap">Sumber: Sheet "00. Input Data Hidrologi" (TMA, outflow, hujan harian), data hidrologi historis PLTA Poso, kurva tampungan Danau Poso (gabungan danau + dam), rencana RAE 2026–2030. Prakiraan ENSO: IRI, Okt 2026.</div></footer>
 <script>// Mesin proyeksi: GR4J + neraca air Danau Poso + aturan ECE adaptif
 // Dipakai di browser (window.PosoEngine) dan di node (module.exports) untuk uji.
 (function (root) {
@@ -330,124 +366,168 @@ function build(obs) {
   return { obs, rows, last, res, q7: q7.reduce((a, b) => a + b, 0) / q7.length, i7: i7.reduce((a, b) => a + b, 0) / i7.length, d30: ago ? last.tma - ago.tma : null, ago };
 }
 
-// ---------- tampilan ----------
+
+// ---------- tampilan (laporan) ----------
 let V, scen = 'adapt';
+const NAMA = { adapt: 'B · Outflow pemulihan TMA', plan: 'A · Outflow ikut RAE' };
+const SCEN_TXT = {
+  adapt: 'B: outflow dihitung ulang tiap bulan supaya TMA kembali ke MWL (ditahan s.d. Februari, naik ke MWL akhir Mei). Ini dasar rekomendasi ECE di tabel bawah.',
+  plan: 'A: outflow persis mengikuti angka rencana RAE per bulan. Dipakai untuk melihat dampak rencana yang sekarang.'
+};
+const pS = () => T(V.res.tStart);
+const idxOf = t => Math.round((t - pS()) / DAY);
+const monthEnd = m => Date.UTC(+m.slice(0, 4), +m.slice(5), 0);
+function recMonth(band) {
+  for (const m of V.res.monthTab) { const k = idxOf(monthEnd(m.b)); if (k >= 0 && k < band.p50.length && band.p50[k] >= MWL) return m.b; }
+  return null;
+}
+function belowCount(band) {
+  let n = 0, N = 0;
+  for (const m of V.res.monthTab) { const k = idxOf(monthEnd(m.b)); if (k < 0 || k >= band.p50.length) continue; N++; if (band.p50[k] < MWL) n++; }
+  return [n, N];
+}
 function header() {
   const { last, res, q7, i7, d30, ago, obs } = V, ny = res.nextYear;
-  const below = last.tma < MWL, mt = res.monthTab;
-  const rec = mt.find(m => m.tma >= MWL);
-  $('upd').textContent = `PLTA Poso · Proyeksi inflow, TMA & energi · data s.d. ${fd(T(last.t))}`;
-  $('ttl').textContent = below
-    ? `TMA ${fmt(MWL - last.tma)} m di bawah MWL; profil ECE adaptif ${rec ? 'memulihkannya ' + lab(rec.b) : 'belum memulihkannya s.d. ' + lab(mt[mt.length - 1].b)}`
-    : `TMA ${fmt(last.tma - MWL)} m di atas MWL; profil ECE adaptif menjaganya di area operasi`;
-  const planEnd = res.plan.p50[res.plan.p50.length - 1];
-  $('sub2').textContent = `Dengan rencana RAE penuh, TMA P50 akhir ${ny} = ${fmt(planEnd)} m${planEnd < MWL ? ' (di bawah MWL)' : ''}. Skenario hujan: ${res.nTrace} tahun historis + analog El Niño ${res.analog}/${String(res.analog + 1).slice(2)}.`;
-  const k = [[fmt(last.tma) + ' m', `TMA · ${d30 == null ? '' : (d30 >= 0 ? '+' : '−') + fmt(Math.abs(d30) * 100, 0) + ' cm sejak ' + fd(T(ago.t))}`],
-    [fmt(i7, 0) + ' m³/s', 'Inflow rata-rata 7 hari'],
-    [fmt(q7, 0) + ' m³/s', `Outflow 7 hari · ${fmt(q7 / E.K_ECE, 1)} GWh/hari`],
-    [fmt(res.annual.p50, 0) + ' GWh', `ECE ${ny} P50 · target 1.669`]];
-  $('kpis').innerHTML = k.map(([b, s]) => `<div class="kpi"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
-  $('status').innerHTML = obs.mode === 'live'
-    ? `<b>Data live</b> dari Sheet "00. Input Data Hidrologi" (dibuat ${esc(obs.meta.dibuat.replace('T', ' '))}). Hujan s.d. ${fd(T(res.tRain))} masuk model.`
-    : `<b>Mode offline</b>: data snapshot s.d. ${fd(T(last.t))}; API tidak terjangkau dari halaman ini (${esc(obs.err || '')}).`;
-  $('mainTtl').textContent = `Proyeksi TMA Danau Poso, ${lab(iso(T(res.tStart)).slice(0, 7))} – Des ${ny}`;
-  $('yTtl').textContent = `ECE ${ny} per skenario`;
+  const recB = recMonth(res.adapt), recA = recMonth(res.plan);
+  const live = obs.mode === 'live';
+  $('dot').className = 'live' + (live ? ' on' : '');
+  $('kick').lastChild.textContent = `PLTA Poso · Laporan proyeksi inflow & TMA Danau Poso · data s.d. ${fd(T(last.t))}`;
+  if (last.tma < MWL) {
+    $('ttl').textContent = `TMA ${fmt(MWL - last.tma)} m di bawah MWL. ` + (recB ? `Dengan outflow B, TMA kembali ke MWL ${lab(recB)}.` : `Outflow B belum memulihkan TMA s.d. Des ${ny}.`);
+    const [nA, N] = belowCount(res.plan), [nB] = belowCount(res.adapt), kE = res.plan.p50.length - 1;
+    $('lead').textContent = `Jika outflow ikut RAE apa adanya (A), TMA di bawah MWL ${nA} dari ${N} akhir bulan dan berakhir ${fmt(res.plan.p50[kE])} m di Des ${ny} (hujan normal); dengan B hanya ${nB} bulan. ECE ${ny} yang aman (B): ±${fmt(res.annual.p50, 0)} GWh bila hujan normal, ±${fmt(res.annual.en, 0)} GWh bila tahun kering; rencana RAE ${fmt(res.annual.plan, 0)} GWh.`;
+  } else {
+    $('ttl').textContent = `TMA ${fmt(last.tma - MWL)} m di atas MWL; area operasi aman.`;
+    $('lead').textContent = `ECE ${ny} dengan outflow B: ±${fmt(res.annual.p50, 0)} GWh (hujan normal), ±${fmt(res.annual.en, 0)} GWh (tahun kering). Rencana RAE ${fmt(res.annual.plan, 0)} GWh.`;
+  }
+  const k = [['TMA', fmt(last.tma) + ' m', d30 == null ? '' : `${d30 >= 0 ? '+' : '−'}${fmt(Math.abs(d30) * 100, 0)} cm dalam 30 hari`],
+    ['Inflow 7 hari', fmt(i7, 0) + ' m³/s', 'rata-rata, hitung balik'],
+    ['Outflow 7 hari', fmt(q7, 0) + ' m³/s', fmt(q7 / E.K_ECE, 1) + ' GWh/hari'],
+    [`ECE ${ny} aman`, fmt(res.annual.p50, 0) + ' GWh', 'hujan normal · target 1.669']];
+  $('kpis').innerHTML = k.map(([s, b, m]) => `<div class="kpi"><span>${esc(s)}</span><b>${esc(b)}</b><small>${esc(m)}</small></div>`).join('');
+  $('status').textContent = live
+    ? `Data live dari Sheet "00. Input Data Hidrologi" (diambil ${obs.meta.dibuat.replace('T', ' ')}). Hujan s.d. ${fd(T(res.tRain))} sudah masuk model.`
+    : `Mode offline: memakai data tersimpan s.d. ${fd(T(last.t))} karena data live tidak terjangkau dari halaman ini.`;
+  $('mainTtl').textContent = `Proyeksi TMA s.d. Desember ${ny}`;
+  $('monTtl').textContent = `Rekomendasi ECE bulanan s.d. Desember ${ny} (outflow B)`;
+  $('yTtl').textContent = `ECE ${ny} per skenario hujan`;
 }
 
 const sM = $('sMain'), tM = $('tMain');
 function path(arr, tf, X, Y) { let s = '', pen = false; arr.forEach((v, i) => { if (v == null) { pen = false; return; } s += (pen ? 'L' : 'M') + X(tf(i)).toFixed(1) + ',' + Y(v).toFixed(1); pen = true; }); return s; }
 function drawMain() {
   if (!V) return;
-  const res = V.res, S = res[scen], pS = T(res.tStart), prT = i => pS + i * DAY;
-  const t1 = pS + (S.p50.length - 1) * DAY, t0 = Math.max(T(V.rows[0].t), pS - 330 * DAY);
-  const obs = V.rows.filter(r => T(r.t) >= t0), obT = i => T(obs[i].t);
-  const W = sM.clientWidth, H = sM.clientHeight, narrow = W < 520, L = narrow ? 40 : 48, R = 12, Tp = 14, B = 28;
-  const all = [...obs.map(r => r.tma), ...res.adapt.p10, ...res.adapt.p90, ...res.plan.p10, ...res.plan.p90, FWL, MWL - 0.5];
+  const res = V.res, S = res[scen], p0 = pS(), prT = i => p0 + i * DAY;
+  const t1 = p0 + (S.p50.length - 1) * DAY, t0 = Math.max(T(V.rows[0].t), p0 - 300 * DAY);
+  const obs = V.rows.filter(r => T(r.t) >= t0);
+  const W = sM.clientWidth, H = sM.clientHeight, narrow = W < 560, L = narrow ? 38 : 46, R = narrow ? 10 : 96, Tp = 18, B = 28;
+  const all = [...obs.map(r => r.tma), ...res.adapt.p10, ...res.adapt.p90, ...res.plan.p10, ...res.plan.p90, E.FWL, MWL - 0.5];
   const yMin = Math.floor(Math.min(...all) * 2) / 2, yMax = Math.ceil(Math.max(...all) * 2) / 2;
   const X = t => L + (t - t0) / (t1 - t0) * (W - L - R), Y = v => Tp + (yMax - v) / (yMax - yMin) * (H - Tp - B);
   let g = '';
-  for (let v = Math.ceil(yMin); v <= yMax; v++) g += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end">${v}</text>`;
-  const d0 = new Date(t0); let m = Date.UTC(d0.getUTCFullYear(), d0.getUTCMonth() + 1, 1), step = narrow ? 6 : 3;
-  for (let c = 0; m <= t1; c++, m = Date.UTC(new Date(m).getUTCFullYear(), new Date(m).getUTCMonth() + 1, 1)) {
+  for (let v = Math.ceil(yMin * 2) / 2; v <= yMax; v += 0.5) { const major = Number.isInteger(v); g += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" ${major ? '' : 'stroke-dasharray="2 4"'}/>` + (major ? `<text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end">${v}</text>` : ''); }
+  const d0 = new Date(t0); let m = Date.UTC(d0.getUTCFullYear(), d0.getUTCMonth() + 1, 1); const step = narrow ? 4 : 2;
+  for (; m <= t1; m = Date.UTC(new Date(m).getUTCFullYear(), new Date(m).getUTCMonth() + 1, 1)) {
     const mo = new Date(m).getUTCMonth(); if (mo % step) continue;
-    g += `<text x="${X(m)}" y="${H - 8}" text-anchor="middle">${BULAN[mo]} ${String(new Date(m).getUTCFullYear()).slice(2)}</text>`;
+    g += `<line x1="${X(m)}" x2="${X(m)}" y1="${H - B}" y2="${H - B + 4}" stroke="var(--mute)"/><text x="${X(m)}" y="${H - 8}" text-anchor="middle">${BULAN[mo]}${mo === 0 || narrow ? ' ' + String(new Date(m).getUTCFullYear()).slice(2) : ''}</text>`;
   }
+  g += `<line x1="${L}" x2="${W - R}" y1="${H - B}" y2="${H - B}" stroke="var(--mute)"/>`;
   const up = S.p90.map((v, i) => X(prT(i)).toFixed(1) + ',' + Y(v).toFixed(1)).join(' ');
   const dn = S.p10.map((v, i) => X(prT(i)).toFixed(1) + ',' + Y(v).toFixed(1)).reverse().join(' ');
   g += `<polygon points="${up} ${dn}" fill="var(--fan)"/>`;
-  g += `<line x1="${L}" x2="${W - R}" y1="${Y(MWL)}" y2="${Y(MWL)}" stroke="var(--mwl)" stroke-dasharray="6 4" stroke-width="1.5"/><text x="${L + 6}" y="${Y(MWL) - 6}" style="fill:var(--mwl)">MWL 510,1</text>`;
-  g += `<line x1="${L}" x2="${W - R}" y1="${Y(FWL)}" y2="${Y(FWL)}" stroke="var(--fwl)" stroke-dasharray="6 4" stroke-width="1.5"/><text x="${L + 6}" y="${Y(FWL) - 6}" style="fill:var(--fwl)">FWL 512,2</text>`;
-  g += `<line x1="${X(pS)}" x2="${X(pS)}" y1="${Tp}" y2="${H - B}" stroke="var(--mute)" stroke-dasharray="2 3"/><text x="${X(pS) + 5}" y="${Tp + 10}">${fd(pS).slice(0, -5)}</text>`;
-  g += `<path d="${path(S.en, prT, X, Y)}" fill="none" stroke="var(--s2)" stroke-width="2" stroke-dasharray="6 4"/>`;
-  g += `<path d="${path(S.p50, prT, X, Y)}" fill="none" stroke="var(--s1)" stroke-width="2"/>`;
-  g += `<path d="${path(obs.map(r => r.tma), obT, X, Y)}" fill="none" stroke="var(--obs)" stroke-width="2"/>`;
-  g += `<line id="xh" y1="${Tp}" y2="${H - B}" stroke="var(--ink)" stroke-width="1" style="display:none"/><rect id="hit" x="${L}" y="0" width="${W - L - R}" height="${H}" fill="transparent"/>`;
+  g += `<line x1="${L}" x2="${W - R}" y1="${Y(MWL)}" y2="${Y(MWL)}" stroke="var(--mwl)" stroke-width="1.5"/><text x="${L + 6}" y="${Y(MWL) - 6}" class="lb" style="fill:var(--mwl)">MWL 510,1</text>`;
+  g += `<line x1="${L}" x2="${W - R}" y1="${Y(E.FWL)}" y2="${Y(E.FWL)}" stroke="var(--mute)" stroke-width="1.5" stroke-dasharray="6 4"/><text x="${L + 6}" y="${Y(E.FWL) - 6}" class="lb">FWL 512,2</text>`;
+  g += `<line x1="${X(p0)}" x2="${X(p0)}" y1="${Tp - 6}" y2="${H - B}" stroke="var(--ink)" stroke-dasharray="2 3"/><text x="${X(p0) + 6}" y="${Tp + 4}" class="lb" style="fill:var(--ink)">hari ini</text>`;
+  g += `<path d="${path(S.en, prT, X, Y)}" fill="none" stroke="var(--alt)" stroke-width="2" stroke-dasharray="6 4"/>`;
+  g += `<path d="${path(S.p50, prT, X, Y)}" fill="none" stroke="var(--acc)" stroke-width="2.5"/>`;
+  g += `<path d="${path(obs.map(r => r.tma), i => T(obs[i].t), X, Y)}" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`;
+  const n = S.p50.length - 1, lt = obs[obs.length - 1];
+  g += `<circle cx="${X(T(lt.t))}" cy="${Y(lt.tma)}" r="5" fill="var(--ink)" stroke="var(--bg)" stroke-width="2"/>`;
+  if (!narrow) {
+    const yN = Y(S.p50[n]), yE = Y(S.en[n]), sep = Math.abs(yN - yE) < 16 ? (yN <= yE ? [-8, 8] : [8, -8]) : [0, 0];
+    g += `<text x="${W - R + 6}" y="${yN + 4 + sep[0]}" class="lb" style="fill:var(--acc)">Normal ${fmt(S.p50[n])}</text>`;
+    g += `<text x="${W - R + 6}" y="${yE + 4 + sep[1]}">Kering ${fmt(S.en[n])}</text>`;
+  }
+  g += `<line id="xh" y1="${Tp}" y2="${H - B}" stroke="var(--ink)" style="display:none"/><rect id="hit" x="${L}" y="0" width="${W - L - R}" height="${H}" fill="transparent"/>`;
   sM.innerHTML = g;
   const hit = sM.querySelector('#hit'), xh = sM.querySelector('#xh');
   const move = e => {
     const r = sM.getBoundingClientRect(), px = e.clientX - r.left, t = t0 + (px - L) / (W - L - R) * (t1 - t0);
     const tt = T(iso(Math.round(t / DAY) * DAY)); let h = '';
-    if (tt < pS) { const o = obs.find(x => T(x.t) === tt); h = `<b>${fd(tt)}</b><br>TMA aktual: ${o ? fmt(o.tma) + ' m' : 'tidak ada data'}`; }
-    else { const i = Math.round((tt - pS) / DAY); if (i >= S.p50.length) return; h = `<b>${fd(tt)}</b><br>P90: ${fmt(S.p90[i])} m<br>P50: <b>${fmt(S.p50[i])} m</b><br>P10: ${fmt(S.p10[i])} m<br>Analog El Niño: ${fmt(S.en[i])} m`; }
+    if (tt < p0) { const o = obs.find(x => T(x.t) === tt); h = `<b>${fd(tt)}</b><br>TMA aktual: ${o ? fmt(o.tma) + ' m' : 'tidak ada data'}`; }
+    else { const i = idxOf(tt); if (i >= S.p50.length) return; h = `<b>${fd(tt)}</b> · ${NAMA[scen].slice(0, 1)}<br>Basah (P90): ${fmt(S.p90[i])} m<br>Normal (P50): <b>${fmt(S.p50[i])} m</b><br>Kering (P10): ${fmt(S.p10[i])} m<br>Tahun kering El Niño: ${fmt(S.en[i])} m`; }
     xh.setAttribute('x1', X(tt)); xh.setAttribute('x2', X(tt)); xh.style.display = '';
     tM.innerHTML = h; tM.style.display = 'block'; const tw = tM.offsetWidth; tM.style.left = Math.min(Math.max(px + 12, 0), W - tw - 4) + 'px'; tM.style.top = '8px';
   };
   hit.addEventListener('pointermove', move); hit.addEventListener('pointerdown', move);
   hit.addEventListener('pointerleave', () => { tM.style.display = 'none'; xh.style.display = 'none'; });
-  const iM = res.monthTab.findIndex(x => x.b === res.nextYear + '-05'), endP = S.p50.length - 1;
-  const kM = Math.round((T(res.nextYear + '-05-31') - pS) / DAY);
-  $('mainNote').textContent = `${scen === 'adapt' ? 'Profil adaptif' : 'Rencana RAE penuh'}: TMA P50 akhir Mei ${res.nextYear} ${fmt(S.p50[kM])} m, akhir Des ${res.nextYear} ${fmt(S.p50[endP])} m (analog El Niño ${fmt(S.en[endP])} m).`;
+  $('scenTxt').textContent = SCEN_TXT[scen];
+}
+
+function cmpTable() {
+  const res = V.res, ny = res.nextYear, A = res.plan, Bd = res.adapt;
+  const at = (band, m) => { const k = Math.min(idxOf(monthEnd(m)), band.p50.length - 1); return [band.p50[k], band.en[k]]; };
+  const rA = recMonth(A), rB = recMonth(Bd);
+  const cy = new Date(pS()).getUTCFullYear();
+  const remA = res.monthTab.filter(m => m.b.startsWith(String(cy))).reduce((s, m) => s + (m.plan || 0), 0);
+  const remB = res.monthTab.filter(m => m.b.startsWith(String(cy)));
+  const sum = k => remB.reduce((s, m) => s + m[k], 0);
+  const cell = ([nrm, kr]) => `${fmt(nrm)} m <span class="small">/ ${fmt(kr)}</span>`;
+  const rows = [
+    ['Akhir bulan dengan TMA di bawah MWL (hujan normal)', belowCount(A).join(' dari ') + ' bulan', belowCount(Bd).join(' dari ') + ' bulan'],
+    ['Pertama kali TMA ≥ MWL (hujan normal)', rA ? lab(rA) : 'tidak s.d. Des ' + ny, rB ? lab(rB) : 'tidak s.d. Des ' + ny],
+    [`TMA akhir Mei ${ny} · normal / kering`, cell(at(A, ny + '-05')), cell(at(Bd, ny + '-05'))],
+    [`TMA akhir Des ${ny} · normal / kering`, cell(at(A, ny + '-12')), cell(at(Bd, ny + '-12'))],
+    [`ECE sisa ${cy}`, fmt(remA, 0) + ' GWh', `${fmt(sum('p50'), 0)} GWh <span class="small">/ ${fmt(sum('en'), 0)}</span>`],
+    [`ECE ${ny} · normal / kering`, fmt(res.annual.plan, 0) + ' GWh <span class="small">(tetap)</span>', `${fmt(res.annual.p50, 0)} GWh <span class="small">/ ${fmt(res.annual.en, 0)}</span>`]];
+  $('tCmp').innerHTML = `<thead><tr><th></th><th>A · Outflow ikut RAE</th><th class="hl">B · Outflow pemulihan TMA</th></tr></thead><tbody>${rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td class="hl">${r[2]}</td></tr>`).join('')}</tbody>`;
+}
+
+function tables() {
+  const res = V.res, a = res.annual, ny = res.nextYear;
+  const YB = [['Rencana RAE', a.plan, 'pl'], ['Basah (P90)', a.p90, ''], ['Normal (P50)', a.p50, ''], ['Kering (P10)', a.p10, ''], ['Tahun kering El Niño', a.en, '']].filter(x => x[1] != null);
+  const mx = Math.max(2200, ...YB.map(x => x[1])) * 1.02;
+  $('yBars').innerHTML = YB.map(([n, v, c]) => `<div class="bar"><span>${n}</span><div class="t"><div class="${c}" style="width:${(v / mx * 100).toFixed(1)}%"></div><span class="tg" style="left:${(1669 / mx * 100).toFixed(1)}%"></span></div><b>${Math.round(v).toLocaleString('id-ID')} GWh</b></div>`).join('');
+  const rows = res.monthTab.map(r => `<tr><td>${lab(r.b)}${r.hari < 28 ? ' <span class="small">(' + r.hari + ' hari)</span>' : ''}</td><td>${r.plan == null ? '–' : Math.round(r.plan)}</td><td class="hl"><b>${Math.round(r.p50)}</b></td><td>${Math.round(r.en)}</td><td>${Math.round(r.p10)}–${Math.round(r.p90)}</td><td>${fmt(r.jam50, 1)}</td><td>${fmt(r.jam, 1)}</td><td class="${r.tma < MWL ? 'low' : ''}">${fmt(r.tma)}</td></tr>`).join('');
+  const planY = res.monthTab.filter(r => r.b.startsWith(ny)).reduce((s, r) => s + (r.plan || 0), 0);
+  $('tMon').innerHTML = `<thead><tr><th>Bulan</th><th>Rencana RAE (GWh)</th><th class="hl">ECE normal (GWh)</th><th>ECE tahun kering (GWh)</th><th>Rentang kering–basah</th><th>Jam puncak/hari, normal</th><th>Jam puncak/hari, kering</th><th>TMA akhir bulan, normal (m)</th></tr></thead><tbody>${rows}<tr class="tot"><td>Total ${ny}</td><td>${Math.round(planY).toLocaleString('id-ID')}</td><td class="hl">${Math.round(a.p50).toLocaleString('id-ID')}</td><td>${Math.round(a.en).toLocaleString('id-ID')}</td><td>${Math.round(a.p10).toLocaleString('id-ID')}–${Math.round(a.p90).toLocaleString('id-ID')}</td><td></td><td></td><td></td></tr></tbody>`;
+  $('monNote').textContent = `Bulan pertama memakai outflow 7 hari terakhir (${fmt(V.q7, 1)} m³/s). TMA merah = di bawah MWL. Rentang dan total tahunan dihitung per skenario, jadi jumlah bulanan tidak persis sama dengan total.`;
+  const qc = V.obs.qc || [];
+  $('qcBox').innerHTML = qc.length ? `<div class="qc"><b>Cek kualitas data (30 hari terakhir)</b><br>${qc.map(x => esc(x.kolom) + ': ' + esc(x.temuan)).join('<br>')}</div>` : '';
 }
 
 const sD = $('sDay'), tD = $('tDay');
 function drawDay() {
   if (!V) return;
   const D = V.rows.slice(-50), n = D.length;
-  const W = sD.clientWidth, H = sD.clientHeight, L = 40, R = 10, Tp = 12, B = 26;
+  const W = sD.clientWidth, H = sD.clientHeight, L = 38, R = 8, Tp = 12, B = 26;
   const ymax = Math.max(150, Math.ceil(Math.max(...D.map(r => Math.max(r.i || 0, r.q || 0))) / 50) * 50);
   const X = i => L + i / (n - 1) * (W - L - R), Y = v => Tp + (ymax - Math.max(v, 0)) / ymax * (H - Tp - B);
   let g = '';
   for (let v = 0; v <= ymax; v += 50) g += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end">${v}</text>`;
-  for (let i = 0; i < n; i += W < 520 ? 14 : 7) { const x = new Date(T(D[i].t)); g += `<text x="${X(i)}" y="${H - 8}" text-anchor="middle">${x.getUTCDate()} ${BULAN[x.getUTCMonth()]}</text>`; }
-  for (const [k, c] of [['q', '--s2'], ['i', '--s1']]) {
-    const arr = D.map(r => r[k]);
-    g += `<path d="${path(arr, i => i, X, Y)}" fill="none" stroke="var(${c})" stroke-width="2"/>`;
-    g += arr.map((v, i) => v == null ? '' : `<circle cx="${X(i).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="3.5" fill="var(${c})" stroke="var(--bg)" stroke-width="1.5"/>`).join('');
-  }
+  for (let i = 0; i < n; i += W < 460 ? 14 : 7) { const x = new Date(T(D[i].t)), xe = X(i), an = xe > W - R - 24 ? 'end' : xe < L + 16 ? 'start' : 'middle'; g += `<text x="${xe}" y="${H - 8}" text-anchor="${an}">${x.getUTCDate()} ${BULAN[x.getUTCMonth()]}</text>`; }
+  for (const [k, c, w] of [['q', '--ink', 1.5], ['i', '--acc', 2]]) g += `<path d="${path(D.map(r => r[k]), i => i, X, Y)}" fill="none" stroke="var(${c})" stroke-width="${w}"/>`;
   g += `<line id="dx" y1="${Tp}" y2="${H - B}" stroke="var(--ink)" style="display:none"/><rect id="dh" x="${L - 8}" y="0" width="${W - L - R + 16}" height="${H}" fill="transparent"/>`;
   sD.innerHTML = g; const hit = sD.querySelector('#dh'), dx = sD.querySelector('#dx');
   const mv = e => {
     const r = sD.getBoundingClientRect(), px = e.clientX - r.left, i = Math.max(0, Math.min(n - 1, Math.round((px - L) / (W - L - R) * (n - 1)))), d = D[i];
     dx.setAttribute('x1', X(i)); dx.setAttribute('x2', X(i)); dx.style.display = '';
-    tD.innerHTML = `<b>${fd(T(d.t))}</b><br>Inflow: ${d.i == null ? '–' : fmt(d.i, 1) + ' m³/s'}<br>Outflow: ${d.q == null ? '–' : fmt(d.q, 1) + ' m³/s'}<br>TMA: ${fmt(d.tma, 3)} m${d.ch != null ? '<br>CH DAS: ' + fmt(d.ch, 1) + ' mm' : ''}`;
+    tD.innerHTML = `<b>${fd(T(d.t))}</b><br>Inflow: ${d.i == null ? '–' : fmt(d.i, 1) + ' m³/s'}<br>Outflow: ${d.q == null ? '–' : fmt(d.q, 1) + ' m³/s'}<br>TMA: ${fmt(d.tma, 3)} m${d.ch != null ? '<br>Hujan DAS: ' + fmt(d.ch, 1) + ' mm' : ''}`;
     tD.style.display = 'block'; const tw = tD.offsetWidth; tD.style.left = Math.min(Math.max(px + 12, 0), W - tw - 4) + 'px'; tD.style.top = '8px';
   };
   hit.addEventListener('pointermove', mv); hit.addEventListener('pointerdown', mv); hit.addEventListener('pointerleave', () => { tD.style.display = 'none'; dx.style.display = 'none'; });
-  $('dayTtl').textContent = `Harian: inflow vs outflow, ${fd(T(D[0].t))} – ${fd(T(D[n - 1].t))}`;
+  $('dayTtl').textContent = `Kondisi ${fd(T(D[0].t)).slice(0, -5)} – ${fd(T(D[n - 1].t))}`;
 }
 
-function tables() {
-  const res = V.res, a = res.annual, ny = res.nextYear;
-  const YB = [['Rencana RAE', a.plan, 'pl'], ['P90 (basah)', a.p90, ''], ['P50 (normal)', a.p50, ''], ['P10 (kering)', a.p10, ''], ['Analog El Niño', a.en, 'en']].filter(x => x[1] != null);
-  const mx = Math.max(2200, ...YB.map(x => x[1])) * 1.02;
-  $('yBars').innerHTML = YB.map(([n, v, c]) => `<div class="bar"><span>${n}</span><div class="t"><div class="${c}" style="width:${(v / mx * 100).toFixed(1)}%"></div><span class="tg" style="left:${(1669 / mx * 100).toFixed(1)}%"></span></div><b>${Math.round(v).toLocaleString('id-ID')} GWh</b></div>`).join('');
-  const rows = res.monthTab.map(r => `<tr><td>${lab(r.b)}${r.hari < 28 ? ' (' + r.hari + ' hari)' : ''}</td><td>${r.plan == null ? '–' : Math.round(r.plan)}</td><td><b>${Math.round(r.en)}</b></td><td>${Math.round(r.p50)}</td><td>${Math.round(r.p10)}–${Math.round(r.p90)}</td><td>${fmt(r.jam, 1)}</td><td>${fmt(r.jam50, 1)}</td><td class="${r.tma < MWL ? 'low' : ''}">${fmt(r.tma)}</td></tr>`).join('');
-  const planY = res.monthTab.filter(r => r.b.startsWith(ny)).reduce((s, r) => s + (r.plan || 0), 0);
-  $('tMon').innerHTML = `<thead><tr><th>Bulan</th><th>Rencana RAE</th><th>ECE El Niño</th><th>ECE P50</th><th>P10–P90</th><th>Jam puncak El Niño</th><th>Jam puncak P50</th><th>TMA akhir P50</th></tr></thead><tbody>${rows}<tr class="tot"><td>Total ${ny}</td><td>${Math.round(planY).toLocaleString('id-ID')}</td><td>${Math.round(a.en).toLocaleString('id-ID')}</td><td>${Math.round(a.p50).toLocaleString('id-ID')}</td><td>${Math.round(a.p10).toLocaleString('id-ID')}–${Math.round(a.p90).toLocaleString('id-ID')}</td><td></td><td></td><td>GWh</td></tr></tbody>`;
-  $('monNote').textContent = `Bulan pertama memakai outflow realisasi 7 hari (${fmt(V.q7, 1)} m³/s). P10/P50/P90 bulanan dan total tahunan dihitung terpisah.`;
-  const qc = V.obs.qc || [];
-  $('qcBox').innerHTML = qc.length ? `<div class="qc"><b>Cek kualitas data (30 hari terakhir)</b><br>${qc.map(x => esc(x.kolom) + ': ' + esc(x.temuan)).join('<br>')}</div>` : '';
-}
-
-const setS = s => { scen = s; $('bA').setAttribute('aria-pressed', s === 'adapt'); $('bP').setAttribute('aria-pressed', s === 'plan'); drawMain(); };
-$('bA').addEventListener('click', () => setS('adapt'));
-$('bP').addEventListener('click', () => setS('plan'));
+const setS = s => { scen = s; $('bB').setAttribute('aria-pressed', s === 'adapt'); $('bA').setAttribute('aria-pressed', s === 'plan'); drawMain(); };
+$('bB').addEventListener('click', () => setS('adapt'));
+$('bA').addEventListener('click', () => setS('plan'));
 const roM = new ResizeObserver(() => drawMain()); roM.observe(sM);
 const roD = new ResizeObserver(() => drawDay()); roD.observe(sD);
 
 load().then(obs => {
   V = build(obs);
-  header(); tables(); drawMain(); drawDay();
+  header(); cmpTable(); tables(); drawMain(); drawDay();
 }).catch(e => { $('status').textContent = 'Gagal menghitung proyeksi: ' + e.message; });
 }
 </script>
